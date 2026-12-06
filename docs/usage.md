@@ -169,7 +169,7 @@ xcpcpredict export-userscript --model models/v4-all --out out/xcpcpredict.user.j
 ### 数据和计算
 
 - 脚本读取的是榜单页面本身也会加载的数据，封榜期间每分钟取一次，数据不会发往别处。
-  - XCPCIO：`https://board.xcpcio.com/data/<比赛路径>/` 下的 `run.json`；`config.json`、`team.json` 和 `organizations.json` 只在打开页面时取一次。
+  - XCPCIO：`window.DATA_HOST`（默认 `https://board-data.xcpcio.com/data/`）下 `<比赛路径>/` 的 `run.json`；`config.json`、`team.json` 和 `organizations.json` 只在打开页面时取一次。
   - CCPC 外榜：页面 `OR_BOOT.Prefetch` 指向的 `rank.json` 快照，比赛、队伍、题目和提交都在里面。
 - XCPCIO 的榜单显示待判提交的时间时（`status_time_display.pending` 没有设成 `false`，这也是 XCPCIO 的默认值）用 Mode A，否则用 Mode B。CCPC 外榜点开格子能看到每次提交的时间，用 Mode A。观察时刻取当前时间，比赛结束后取结束时刻。
 - CCPC 外榜的数据按榜单自己的口径转换（`core.js` 的 `fromCsg`）：

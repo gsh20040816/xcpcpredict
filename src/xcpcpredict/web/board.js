@@ -34,7 +34,8 @@
     host: "board.xcpcio.com",
     key: () => location.pathname.replace(/\/+$/, ""),
     async init(s) {
-      const get = (f) => getJSON(/^https?:\/\//.test(f) ? f : `${location.origin}/data${s.key}/${f}`);
+      const dataBase = new URL(window.DATA_HOST || "/data/", location.origin).href.replace(/\/+$/, "");
+      const get = (f) => getJSON(/^https?:\/\//.test(f) ? f : `${dataBase}${s.key}/${f}`);
       let cfg;
       try {
         cfg = await get("config.json");
